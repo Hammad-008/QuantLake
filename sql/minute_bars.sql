@@ -5,11 +5,13 @@ with t as (
          ln(price / lag(price) over (partition by symbol, date_trunc('minute', event_ts) order by trade_id)) lr
   from query_table($trade_source)),
 a as (
+  -- Parallel scans can feed floating-point sums in different orders. Use the
+  -- same unique trade order as OHLC so a rebuild preserves day fingerprints.
   select symbol, bar_ts, arg_min(price, trade_id) o, max(price) h, min(price) l, arg_max(price, trade_id) c,
-         sum(qty) volume, sum(quote_qty) quote_volume, count(*) trade_count,
-         coalesce(sum(qty) filter (where signed_qty > 0), 0) buy_volume,
-         coalesce(sum(qty) filter (where signed_qty < 0), 0) sell_volume,
-         coalesce(sum(lr*lr), 0) rv
+         sum(qty order by trade_id) volume, sum(quote_qty order by trade_id) quote_volume, count(*) trade_count,
+         coalesce(sum(qty order by trade_id) filter (where signed_qty > 0), 0) buy_volume,
+         coalesce(sum(qty order by trade_id) filter (where signed_qty < 0), 0) sell_volume,
+         coalesce(sum(lr*lr order by trade_id), 0) rv
   from t group by 1, 2),
 grid as (
   select symbol, unnest(generate_series(lo, hi, interval 1 minute)) bar_ts

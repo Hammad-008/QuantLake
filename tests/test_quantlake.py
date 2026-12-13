@@ -231,25 +231,31 @@ def test_point_in_time(env):
     assert (naive.label_start <= naive.event_ts).all()  # naive label overlaps the feature bar
 
 
-def test_idempotent_rebuild(env):
-    cfg, con = env
-    h = """select sum(hash(symbol_key::varchar||'|'||event_ts::varchar||'|'||close::varchar||'|'||volume::varchar||'|'||trade_count::varchar))"""
-    before = (
-        one(con, h + " from fact_bar_1m"),
-        one(con, "select count(*) from fact_trade"),
-        one(con, "select count(*) from dim_data_batch"),
-        one(con, "select sum(hash(trade_id::varchar||price::varchar)) from fact_trade"),
-    )
-    stage.run(con, cfg)
-    warehouse.run(con, cfg)  # rerun everything
-    after = (
-        one(con, h + " from fact_bar_1m"),
-        one(con, "select count(*) from fact_trade"),
-        one(con, "select count(*) from dim_data_batch"),
-        one(con, "select sum(hash(trade_id::varchar||price::varchar)) from fact_trade"),
-    )
-    assert before == after
-    ml.run(con, cfg)  # warehouse rebuild resets regimes/features: restore for later tests
+def test_idempotent_rebuild(tmp_path):
+    # Rebuilding clears regime labels. Keep the shared analytics fixture intact
+    # even when an assertion or warehouse step fails.
+    cfg = Cfg(root=tmp_path, symbols=["BTCUSDT", "ETHUSDT", "XRPUSDT"], months=["2025-01"])
+    synth.generate(cfg, days=8)
+    tables = ("fact_bar_1m", "fact_trade", "dim_data_batch")
+    with stage.connect(cfg) as con:
+        con.execute("SET threads = 1")
+        stage.run(con, cfg)
+        warehouse.run(con, cfg)
+        for table in tables:
+            con.execute(f"CREATE TEMP TABLE before_{table} AS SELECT * FROM {table}")
+
+        con.execute("SET threads = 2")
+        assert stage.run(con, cfg) == 0
+        warehouse.run(con, cfg)
+        for table in tables:
+            # Compare all columns and duplicate counts, independent of physical row order.
+            diff = con.execute(f"""
+                (SELECT * FROM before_{table} EXCEPT ALL SELECT * FROM {table})
+                UNION ALL
+                (SELECT * FROM {table} EXCEPT ALL SELECT * FROM before_{table})
+                LIMIT 1
+            """).fetchone()
+            assert diff is None, f"{table} changed on rebuild, example row {diff}"
 
 
 def test_hand_calculated_bar():
@@ -295,9 +301,9 @@ def test_dashboard_views_match_sql(env):
 def test_all_analytical_queries_run(env):
     cfg, con = env
     res = queries.run_all(con, cfg, export=False)
-    assert len(res) >= 15 and all(
-        len(df) > 0 for k, df in res.items() if k not in ("q19_anomaly_summary",)
-    )
+    assert len(res) == 20
+    empty = [name for name, df in res.items() if df.empty and name != "q19_anomaly_summary"]
+    assert not empty, f"Unexpected empty queries {empty}"
 
 
 def test_purged_walk_forward_has_no_overlap():

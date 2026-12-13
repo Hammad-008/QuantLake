@@ -1,6 +1,12 @@
 # QuantLake changelog
 
-## Unreleased
+## v1.0.0 — 13 December 2026
+
+### Warehouse reliability
+
+- Sum trades in ID order within each minute so parallel rebuilds preserve candle values and hourly refresh fingerprints.
+- Compare all trade, candle and batch columns across single-threaded and parallel rebuilds in a separate test warehouse. The analytical queries keep their market regime labels even if the rebuild fails.
+- Document all 41 logical joins in the [warehouse ER diagram](docs/warehouse.md#shared-dimensions) and show the dimension-first build order in the technical handbook.
 
 ### Research baseline
 
