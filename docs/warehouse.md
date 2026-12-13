@@ -23,26 +23,76 @@ Python schedules the stages and provides their file locations. DuckDB executes t
 
 ## Shared dimensions
 
-The schema is a fact constellation. One trade, one minute, one funding observation and one forecast have different meanings. Separate fact tables preserve those grains while sharing instrument, date and batch keys. These are selected logical joins. Many tables are created by transformations without foreign key constraints.
+The core warehouse is a **fact constellation**. Its seven facts describe different observations, from one trade to an entire validation fold. Eight dimensions connect them through **41 logical one-to-many relationships**. Every fact carries a trading pair, UTC date and source batch. The other keys depend on what each row measures.
+
+[![QuantLake entity–relationship diagram showing all 41 joins between eight dimensions and seven core facts](assets/warehouse-erd.svg)](assets/warehouse-erd.svg)
+
+[Open the full-size ER diagram](assets/warehouse-erd.svg). Each dot connects a dimension's primary key to the matching column on a fact. For example, `dim_market.market_key` identifies the market for six facts, including `fact_anomaly_event`. A model fold has no market key.
+
+- **Storage.** `fact_trade` is a DuckDB view over partitioned Parquet. The other six facts are DuckDB tables. The hourly mart and five-coin warning runs have separate outputs.
+- **Integrity.** The loader resolves dimension keys. The [referential integrity test](../tests/test_quantlake.py) checks all 41 joins for missing dimension rows. DuckDB does not enforce these joins with foreign key constraints.
+- **Lineage.** A model fold can span several files. Its date and batch keys refer to the first validation observation.
+
+<details>
+<summary>Explore all 41 relationships in Mermaid</summary>
+
+Each line names the column shared by the dimension on the left and the fact on the right.
 
 ```mermaid
 erDiagram
-    dim_symbol ||--o{ fact_trade : identifies
-    dim_symbol ||--o{ fact_bar_1m : identifies
-    dim_symbol ||--o{ fact_funding_rate : identifies
-    dim_symbol ||--o{ fact_prediction : identifies
-    dim_data_batch ||--o{ fact_trade : traces
-    dim_data_batch ||--o{ fact_bar_1m : traces
-    dim_date ||--o{ fact_bar_1m : groups
-    dim_time_of_day ||--o{ fact_bar_1m : groups
-    dim_liquidity_regime ||--o{ fact_bar_1m : classifies
-    dim_feature_set ||--o{ fact_feature_1m : defines
-    dim_feature_set ||--o{ fact_prediction : specifies
-    dim_model ||--o{ fact_prediction : produces
-    dim_model ||--o{ fact_model_fold : evaluates
+    direction LR
+    dim_symbol ||--o{ fact_trade : symbol_key
+    dim_date ||--o{ fact_trade : date_key
+    dim_data_batch ||--o{ fact_trade : batch_key
+    dim_time_of_day ||--o{ fact_trade : time_key
+    dim_market ||--o{ fact_trade : market_key
+
+    dim_symbol ||--o{ fact_funding_rate : symbol_key
+    dim_date ||--o{ fact_funding_rate : date_key
+    dim_data_batch ||--o{ fact_funding_rate : batch_key
+    dim_time_of_day ||--o{ fact_funding_rate : time_key
+    dim_market ||--o{ fact_funding_rate : market_key
+
+    dim_symbol ||--o{ fact_anomaly_event : symbol_key
+    dim_date ||--o{ fact_anomaly_event : date_key
+    dim_data_batch ||--o{ fact_anomaly_event : batch_key
+    dim_time_of_day ||--o{ fact_anomaly_event : time_key
+    dim_market ||--o{ fact_anomaly_event : market_key
+
+    dim_symbol ||--o{ fact_bar_1m : symbol_key
+    dim_date ||--o{ fact_bar_1m : date_key
+    dim_data_batch ||--o{ fact_bar_1m : batch_key
+    dim_time_of_day ||--o{ fact_bar_1m : time_key
+    dim_market ||--o{ fact_bar_1m : market_key
+    dim_liquidity_regime ||--o{ fact_bar_1m : regime_key
+
+    dim_symbol ||--o{ fact_feature_1m : symbol_key
+    dim_date ||--o{ fact_feature_1m : date_key
+    dim_data_batch ||--o{ fact_feature_1m : batch_key
+    dim_time_of_day ||--o{ fact_feature_1m : time_key
+    dim_market ||--o{ fact_feature_1m : market_key
+    dim_liquidity_regime ||--o{ fact_feature_1m : regime_key
+    dim_feature_set ||--o{ fact_feature_1m : feature_set_key
+
+    dim_symbol ||--o{ fact_prediction : symbol_key
+    dim_date ||--o{ fact_prediction : date_key
+    dim_data_batch ||--o{ fact_prediction : batch_key
+    dim_time_of_day ||--o{ fact_prediction : time_key
+    dim_market ||--o{ fact_prediction : market_key
+    dim_liquidity_regime ||--o{ fact_prediction : regime_key
+    dim_feature_set ||--o{ fact_prediction : feature_set_key
+    dim_model ||--o{ fact_prediction : model_key
+
+    dim_symbol ||--o{ fact_model_fold : symbol_key
+    dim_date ||--o{ fact_model_fold : date_key
+    dim_data_batch ||--o{ fact_model_fold : batch_key
+    dim_feature_set ||--o{ fact_model_fold : feature_set_key
+    dim_model ||--o{ fact_model_fold : model_key
 ```
 
-Read [the base schema](../sql/schema.sql), [trade and candle construction](../quantlake/warehouse.py) and [model facts](../quantlake/ml.py) together. The separate early-warning experiment writes its predictions to Parquet in a run directory.
+</details>
+
+See the [dimension definitions](../sql/schema.sql), [trade and candle construction](../quantlake/warehouse.py), [feature store](../sql/feature_store.sql) and [model facts](../quantlake/ml.py). The [early-warning experiment](../quantlake/early_warning/study.py) writes its predictions to Parquet in a run directory.
 
 ## Availability and lineage
 

@@ -67,19 +67,29 @@ These results cover one historical test window and one neural seed. They measure
 ## What the warehouse does
 
 ```mermaid
-flowchart LR
-    A["Binance archives"] --> B["Verify, type and quarantine"]
-    B --> C["Parquet trades and DuckDB facts"]
-    C --> D["SQL timing and candle audits"]
+flowchart TD
+    A["Binance archives and symbol metadata"] --> B["Verify files, type fields and quarantine invalid trades"]
+    B --> K["Build dimensions in DuckDB"]
+    B --> R["Reference candles and quarantine records"]
+    K --> T["Trade facts in partitioned Parquet"]
+    K --> U["Funding rates in DuckDB"]
+    T --> C["One-minute bars in DuckDB"]
+    R --> D["SQL timing and candle audits"]
+    C --> D
     C --> E["Hourly features and lineage"]
-    E --> F["Mining and risk models"]
-    C --> G["Streamlit"]
-    D --> G
+    E --> F["Pattern mining and volatility warnings"]
+    C --> M["Minute features and model results"]
+    U --> M
+    D --> G["Streamlit dashboard"]
+    C --> G
     E --> G
     F --> G
+    M --> G
 ```
 
-- **Warehouse engineering.** Versioned instrument records, batch checksums and shared dimensions connect trades to minute facts. An incremental hourly publication tracks corrections. [One Bitcoin report](docs/warehouse.md) reconciles 48,342,373 February trade records to one monthly total.
+[Explore all 41 relationships in the warehouse ER diagram](docs/warehouse.md#shared-dimensions)
+
+- **Warehouse engineering.** Versioned instrument records, batch checksums and shared dimensions connect trades to minute facts. An incremental hourly publication tracks corrections. [One Bitcoin report](docs/warehouse.md#one-bitcoin-report-at-five-levels-of-detail) reconciles 48,342,373 February trade records to one monthly total.
 - **Pattern mining.** High volatility and a low hourly return on ETH preceded another volatile hour in 13 of 31 test occurrences. The usual rate in this [separate warehouse study](docs/historical-study.md) was 76 in 887. Small samples limit the conclusion.
 - **Storage benchmark.** DuckDB over Parquet computed hourly VWAP in 5.018 seconds versus SQLite's 1,176.032 seconds. Indexed SQLite won the single-day lookup, 0.086 versus 1.304 seconds. [See the workload, storage and limitations](docs/setup.md#benchmark).
 

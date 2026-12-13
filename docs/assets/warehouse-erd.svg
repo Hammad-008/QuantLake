@@ -1,0 +1,435 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="1620" viewBox="0 0 1100 1620" role="img" aria-labelledby="title desc">
+  <title id="title">QuantLake core warehouse relationships</title>
+  <desc id="desc">Each dimension primary key on the left joins to the matching column in the facts on the right. Follow a vertical line to a solid dot, then trace the branch to its fact. There are 41 logical one-to-many relationships.</desc>
+  <style>text {font-family: 'Segoe UI',Arial,sans-serif; fill: #123449} .key {font-family: Consolas, "Liberation Mono", monospace}</style>
+  <rect width="1100" height="1620" fill="#fff"/>
+  <text x="36" y="48" font-size="34" style="fill:#123449" text-anchor="start" font-weight="bold">Core warehouse</text>
+  <text x="1064" y="46" font-size="19" style="fill:#076b63" text-anchor="end" font-weight="bold">8 dimensions     /     7 facts     /     41 joins</text>
+  <text x="36" y="83" font-size="18" style="fill:#465e6b" text-anchor="start">Follow a dimension line to a dot, then read across to the matching fact key. Lines that cross without a dot do not join.</text>
+  <path d="M36 104H1064" fill="none" stroke="#cadae0" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="36" y="134" font-size="15" style="fill:#076b63" text-anchor="start" font-weight="bold" letter-spacing="1.3">DIMENSION</text>
+  <text x="329" y="134" font-size="14" style="fill:#465e6b" text-anchor="end" font-weight="bold" letter-spacing="1.3">ONE</text>
+  <text x="678" y="134" font-size="14" style="fill:#465e6b" text-anchor="end" font-weight="bold" letter-spacing="1.3">MANY</text>
+  <text x="702" y="134" font-size="15" style="fill:#076b63" text-anchor="start" font-weight="bold" letter-spacing="1.3">FACT</text>
+  <text x="1064" y="134" font-size="15" style="fill:#076b63" text-anchor="end" font-weight="bold" letter-spacing="1.3">JOIN KEY</text>
+  <path d="M365 193 V1437" fill="none" stroke="#10665F" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M402 239 V1457" fill="none" stroke="#286887" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M439 259 V1477" fill="none" stroke="#655596" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M476 279 V1254" fill="none" stroke="#9F4826" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M513 299 V1274" fill="none" stroke="#206459" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M550 868 V1294" fill="none" stroke="#37619C" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M587 1091 V1497" fill="none" stroke="#804567" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M624 1334 V1517" fill="none" stroke="#9A5916" stroke-width="2.6" stroke-linejoin="round"/>
+  <g id="dim_symbol">
+  <rect x="36" y="151" width="256" height="84" rx="6" fill="#f3f8f8" stroke="#c7d9d9" stroke-width="1.2"/>
+  <rect x="36" y="155" width="5" height="76" rx="2" fill="#10665F" stroke="none" stroke-width="1"/>
+  <text x="55" y="182" font-size="19" style="fill:#123449" text-anchor="start" font-weight="bold">dim_symbol</text>
+  <text x="55" y="213" font-size="15" style="fill:#10665F" text-anchor="start" font-weight="bold">PK</text>
+  <text x="92" y="213" font-size="17" style="fill:#10665F" text-anchor="start" class="key">symbol_key</text>
+  <path d="M292 193 H361" fill="none" stroke="#ffffff" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M292 193 H365 M303 186 v14 M309 186 v14" fill="none" stroke="#10665F" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="363" y="191" width="4" height="4" rx="0" fill="#10665F" stroke="none" stroke-width="1"/>
+  </g>
+  <g id="dim_date">
+  <rect x="36" y="330" width="256" height="84" rx="6" fill="#f3f8f8" stroke="#c7d9d9" stroke-width="1.2"/>
+  <rect x="36" y="334" width="5" height="76" rx="2" fill="#286887" stroke="none" stroke-width="1"/>
+  <text x="55" y="361" font-size="19" style="fill:#123449" text-anchor="start" font-weight="bold">dim_date</text>
+  <text x="55" y="392" font-size="15" style="fill:#286887" text-anchor="start" font-weight="bold">PK</text>
+  <text x="92" y="392" font-size="17" style="fill:#286887" text-anchor="start" class="key">date_key</text>
+  <path d="M292 372 H398" fill="none" stroke="#ffffff" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M292 372 H402 M303 365 v14 M309 365 v14" fill="none" stroke="#286887" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="400" y="370" width="4" height="4" rx="0" fill="#286887" stroke="none" stroke-width="1"/>
+  </g>
+  <g id="dim_data_batch">
+  <rect x="36" y="513" width="256" height="84" rx="6" fill="#f3f8f8" stroke="#c7d9d9" stroke-width="1.2"/>
+  <rect x="36" y="517" width="5" height="76" rx="2" fill="#655596" stroke="none" stroke-width="1"/>
+  <text x="55" y="544" font-size="19" style="fill:#123449" text-anchor="start" font-weight="bold">dim_data_batch</text>
+  <text x="55" y="575" font-size="15" style="fill:#655596" text-anchor="start" font-weight="bold">PK</text>
+  <text x="92" y="575" font-size="17" style="fill:#655596" text-anchor="start" class="key">batch_key</text>
+  <path d="M292 555 H435" fill="none" stroke="#ffffff" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M292 555 H439 M303 548 v14 M309 548 v14" fill="none" stroke="#655596" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="437" y="553" width="4" height="4" rx="0" fill="#655596" stroke="none" stroke-width="1"/>
+  </g>
+  <g id="dim_time_of_day">
+  <rect x="36" y="697" width="256" height="84" rx="6" fill="#f3f8f8" stroke="#c7d9d9" stroke-width="1.2"/>
+  <rect x="36" y="701" width="5" height="76" rx="2" fill="#9F4826" stroke="none" stroke-width="1"/>
+  <text x="55" y="728" font-size="19" style="fill:#123449" text-anchor="start" font-weight="bold">dim_time_of_day</text>
+  <text x="55" y="759" font-size="15" style="fill:#9F4826" text-anchor="start" font-weight="bold">PK</text>
+  <text x="92" y="759" font-size="17" style="fill:#9F4826" text-anchor="start" class="key">time_key</text>
+  <path d="M292 739 H472" fill="none" stroke="#ffffff" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M292 739 H476 M303 732 v14 M309 732 v14" fill="none" stroke="#9F4826" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="474" y="737" width="4" height="4" rx="0" fill="#9F4826" stroke="none" stroke-width="1"/>
+  </g>
+  <g id="dim_market">
+  <rect x="36" y="893" width="256" height="84" rx="6" fill="#f3f8f8" stroke="#c7d9d9" stroke-width="1.2"/>
+  <rect x="36" y="897" width="5" height="76" rx="2" fill="#206459" stroke="none" stroke-width="1"/>
+  <text x="55" y="924" font-size="19" style="fill:#123449" text-anchor="start" font-weight="bold">dim_market</text>
+  <text x="55" y="955" font-size="15" style="fill:#206459" text-anchor="start" font-weight="bold">PK</text>
+  <text x="92" y="955" font-size="17" style="fill:#206459" text-anchor="start" class="key">market_key</text>
+  <path d="M292 935 H509" fill="none" stroke="#ffffff" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M292 935 H513 M303 928 v14 M309 928 v14" fill="none" stroke="#206459" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="511" y="933" width="4" height="4" rx="0" fill="#206459" stroke="none" stroke-width="1"/>
+  </g>
+  <g id="dim_liquidity_regime">
+  <rect x="36" y="1076" width="256" height="84" rx="6" fill="#f3f8f8" stroke="#c7d9d9" stroke-width="1.2"/>
+  <rect x="36" y="1080" width="5" height="76" rx="2" fill="#37619C" stroke="none" stroke-width="1"/>
+  <text x="55" y="1107" font-size="19" style="fill:#123449" text-anchor="start" font-weight="bold">dim_liquidity_regime</text>
+  <text x="55" y="1138" font-size="15" style="fill:#37619C" text-anchor="start" font-weight="bold">PK</text>
+  <text x="92" y="1138" font-size="17" style="fill:#37619C" text-anchor="start" class="key">regime_key</text>
+  <path d="M292 1118 H546" fill="none" stroke="#ffffff" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M292 1118 H550 M303 1111 v14 M309 1111 v14" fill="none" stroke="#37619C" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="548" y="1116" width="4" height="4" rx="0" fill="#37619C" stroke="none" stroke-width="1"/>
+  </g>
+  <g id="dim_feature_set">
+  <rect x="36" y="1262" width="256" height="84" rx="6" fill="#f3f8f8" stroke="#c7d9d9" stroke-width="1.2"/>
+  <rect x="36" y="1266" width="5" height="76" rx="2" fill="#804567" stroke="none" stroke-width="1"/>
+  <text x="55" y="1293" font-size="19" style="fill:#123449" text-anchor="start" font-weight="bold">dim_feature_set</text>
+  <text x="55" y="1324" font-size="15" style="fill:#804567" text-anchor="start" font-weight="bold">PK</text>
+  <text x="92" y="1324" font-size="17" style="fill:#804567" text-anchor="start" class="key">feature_set_key</text>
+  <path d="M292 1304 H583" fill="none" stroke="#ffffff" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M292 1304 H587 M303 1297 v14 M309 1297 v14" fill="none" stroke="#804567" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="585" y="1302" width="4" height="4" rx="0" fill="#804567" stroke="none" stroke-width="1"/>
+  </g>
+  <g id="dim_model">
+  <rect x="36" y="1365" width="256" height="84" rx="6" fill="#f3f8f8" stroke="#c7d9d9" stroke-width="1.2"/>
+  <rect x="36" y="1369" width="5" height="76" rx="2" fill="#9A5916" stroke="none" stroke-width="1"/>
+  <text x="55" y="1396" font-size="19" style="fill:#123449" text-anchor="start" font-weight="bold">dim_model</text>
+  <text x="55" y="1427" font-size="15" style="fill:#9A5916" text-anchor="start" font-weight="bold">PK</text>
+  <text x="92" y="1427" font-size="17" style="fill:#9A5916" text-anchor="start" class="key">model_key</text>
+  <path d="M292 1407 H620" fill="none" stroke="#ffffff" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M292 1407 H624 M303 1400 v14 M309 1400 v14" fill="none" stroke="#9A5916" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="622" y="1405" width="4" height="4" rx="0" fill="#9A5916" stroke="none" stroke-width="1"/>
+  </g>
+  <g id="fact_trade">
+  <rect x="691" y="151" width="373" height="169" rx="7" fill="#ffffff" stroke="#c4d4da" stroke-width="1.3"/>
+  <rect x="692" y="152" width="371" height="51" rx="6" fill="#e9f1f6" stroke="none" stroke-width="1"/>
+  <text x="705" y="173" font-size="19" style="fill:#123449" text-anchor="start" font-weight="bold">fact_trade</text>
+  <text x="705" y="194" font-size="14" style="fill:#465e6b" text-anchor="start">One accepted aggregate trade</text>
+  <text x="1050" y="173" font-size="13" style="fill:#076b63" text-anchor="end" font-weight="bold">PARQUET VIEW</text>
+  <g id="dim_symbol--fact_trade"><title>dim_symbol.symbol_key to fact_trade.symbol_key</title>
+  <path d="M365 219 H690" fill="none" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M365 219 H691 M691 213 l-13 6 13 6" fill="none" stroke="#10665F" stroke-width="1.7" stroke-linejoin="round"/>
+  <circle cx="671" cy="219" r="4" fill="white" stroke="#10665F" stroke-width="1.7"/>
+  <circle cx="365" cy="219" r="4.8" fill="#10665F" stroke="white" stroke-width="1.4"/>
+  <text x="707" y="224" font-size="16" style="fill:#10665F" text-anchor="start" class="key">symbol_key</text>
+  </g>
+  <g id="dim_date--fact_trade"><title>dim_date.date_key to fact_trade.date_key</title>
+  <path d="M402 239 H690" fill="none" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M402 239 H691 M691 233 l-13 6 13 6" fill="none" stroke="#286887" stroke-width="1.7" stroke-linejoin="round"/>
+  <circle cx="671" cy="239" r="4" fill="white" stroke="#286887" stroke-width="1.7"/>
+  <circle cx="402" cy="239" r="4.8" fill="#286887" stroke="white" stroke-width="1.4"/>
+  <text x="707" y="244" font-size="16" style="fill:#286887" text-anchor="start" class="key">date_key</text>
+  </g>
+  <g id="dim_data_batch--fact_trade"><title>dim_data_batch.batch_key to fact_trade.batch_key</title>
+  <path d="M439 259 H690" fill="none" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M439 259 H691 M691 253 l-13 6 13 6" fill="none" stroke="#655596" stroke-width="1.7" stroke-linejoin="round"/>
+  <circle cx="671" cy="259" r="4" fill="white" stroke="#655596" stroke-width="1.7"/>
+  <circle cx="439" cy="259" r="4.8" fill="#655596" stroke="white" stroke-width="1.4"/>
+  <text x="707" y="264" font-size="16" style="fill:#655596" text-anchor="start" class="key">batch_key</text>
+  </g>
+  <g id="dim_time_of_day--fact_trade"><title>dim_time_of_day.time_key to fact_trade.time_key</title>
+  <path d="M476 279 H690" fill="none" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M476 279 H691 M691 273 l-13 6 13 6" fill="none" stroke="#9F4826" stroke-width="1.7" stroke-linejoin="round"/>
+  <circle cx="671" cy="279" r="4" fill="white" stroke="#9F4826" stroke-width="1.7"/>
+  <circle cx="476" cy="279" r="4.8" fill="#9F4826" stroke="white" stroke-width="1.4"/>
+  <text x="707" y="284" font-size="16" style="fill:#9F4826" text-anchor="start" class="key">time_key</text>
+  </g>
+  <g id="dim_market--fact_trade"><title>dim_market.market_key to fact_trade.market_key</title>
+  <path d="M513 299 H690" fill="none" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M513 299 H691 M691 293 l-13 6 13 6" fill="none" stroke="#206459" stroke-width="1.7" stroke-linejoin="round"/>
+  <circle cx="671" cy="299" r="4" fill="white" stroke="#206459" stroke-width="1.7"/>
+  <circle cx="513" cy="299" r="4.8" fill="#206459" stroke="white" stroke-width="1.4"/>
+  <text x="707" y="304" font-size="16" style="fill:#206459" text-anchor="start" class="key">market_key</text>
+  </g>
+  </g>
+  <g id="fact_funding_rate">
+  <rect x="691" y="334" width="373" height="169" rx="7" fill="#ffffff" stroke="#c4d4da" stroke-width="1.3"/>
+  <rect x="692" y="335" width="371" height="51" rx="6" fill="#e9f1f6" stroke="none" stroke-width="1"/>
+  <text x="705" y="356" font-size="19" style="fill:#123449" text-anchor="start" font-weight="bold">fact_funding_rate</text>
+  <text x="705" y="377" font-size="14" style="fill:#465e6b" text-anchor="start">One pair at a funding timestamp</text>
+  <g id="dim_symbol--fact_funding_rate"><title>dim_symbol.symbol_key to fact_funding_rate.symbol_key</title>
+  <path d="M365 402 H690" fill="none" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M365 402 H691 M691 396 l-13 6 13 6" fill="none" stroke="#10665F" stroke-width="1.7" stroke-linejoin="round"/>
+  <circle cx="671" cy="402" r="4" fill="white" stroke="#10665F" stroke-width="1.7"/>
+  <circle cx="365" cy="402" r="4.8" fill="#10665F" stroke="white" stroke-width="1.4"/>
+  <text x="707" y="407" font-size="16" style="fill:#10665F" text-anchor="start" class="key">symbol_key</text>
+  </g>
+  <g id="dim_date--fact_funding_rate"><title>dim_date.date_key to fact_funding_rate.date_key</title>
+  <path d="M402 422 H690" fill="none" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M402 422 H691 M691 416 l-13 6 13 6" fill="none" stroke="#286887" stroke-width="1.7" stroke-linejoin="round"/>
+  <circle cx="671" cy="422" r="4" fill="white" stroke="#286887" stroke-width="1.7"/>
+  <circle cx="402" cy="422" r="4.8" fill="#286887" stroke="white" stroke-width="1.4"/>
+  <text x="707" y="427" font-size="16" style="fill:#286887" text-anchor="start" class="key">date_key</text>
+  </g>
+  <g id="dim_data_batch--fact_funding_rate"><title>dim_data_batch.batch_key to fact_funding_rate.batch_key</title>
+  <path d="M439 442 H690" fill="none" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M439 442 H691 M691 436 l-13 6 13 6" fill="none" stroke="#655596" stroke-width="1.7" stroke-linejoin="round"/>
+  <circle cx="671" cy="442" r="4" fill="white" stroke="#655596" stroke-width="1.7"/>
+  <circle cx="439" cy="442" r="4.8" fill="#655596" stroke="white" stroke-width="1.4"/>
+  <text x="707" y="447" font-size="16" style="fill:#655596" text-anchor="start" class="key">batch_key</text>
+  </g>
+  <g id="dim_time_of_day--fact_funding_rate"><title>dim_time_of_day.time_key to fact_funding_rate.time_key</title>
+  <path d="M476 462 H690" fill="none" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M476 462 H691 M691 456 l-13 6 13 6" fill="none" stroke="#9F4826" stroke-width="1.7" stroke-linejoin="round"/>
+  <circle cx="671" cy="462" r="4" fill="white" stroke="#9F4826" stroke-width="1.7"/>
+  <circle cx="476" cy="462" r="4.8" fill="#9F4826" stroke="white" stroke-width="1.4"/>
+  <text x="707" y="467" font-size="16" style="fill:#9F4826" text-anchor="start" class="key">time_key</text>
+  </g>
+  <g id="dim_market--fact_funding_rate"><title>dim_market.market_key to fact_funding_rate.market_key</title>
+  <path d="M513 482 H690" fill="none" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M513 482 H691 M691 476 l-13 6 13 6" fill="none" stroke="#206459" stroke-width="1.7" stroke-linejoin="round"/>
+  <circle cx="671" cy="482" r="4" fill="white" stroke="#206459" stroke-width="1.7"/>
+  <circle cx="513" cy="482" r="4.8" fill="#206459" stroke="white" stroke-width="1.4"/>
+  <text x="707" y="487" font-size="16" style="fill:#206459" text-anchor="start" class="key">market_key</text>
+  </g>
+  </g>
+  <g id="fact_anomaly_event">
+  <rect x="691" y="517" width="373" height="169" rx="7" fill="#ffffff" stroke="#c4d4da" stroke-width="1.3"/>
+  <rect x="692" y="518" width="371" height="51" rx="6" fill="#e9f1f6" stroke="none" stroke-width="1"/>
+  <text x="705" y="539" font-size="19" style="fill:#123449" text-anchor="start" font-weight="bold">fact_anomaly_event</text>
+  <text x="705" y="560" font-size="14" style="fill:#465e6b" text-anchor="start">One anomaly episode for a pair</text>
+  <g id="dim_symbol--fact_anomaly_event"><title>dim_symbol.symbol_key to fact_anomaly_event.symbol_key</title>
+  <path d="M365 585 H690" fill="none" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M365 585 H691 M691 579 l-13 6 13 6" fill="none" stroke="#10665F" stroke-width="1.7" stroke-linejoin="round"/>
+  <circle cx="671" cy="585" r="4" fill="white" stroke="#10665F" stroke-width="1.7"/>
+  <circle cx="365" cy="585" r="4.8" fill="#10665F" stroke="white" stroke-width="1.4"/>
+  <text x="707" y="590" font-size="16" style="fill:#10665F" text-anchor="start" class="key">symbol_key</text>
+  </g>
+  <g id="dim_date--fact_anomaly_event"><title>dim_date.date_key to fact_anomaly_event.date_key</title>
+  <path d="M402 605 H690" fill="none" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M402 605 H691 M691 599 l-13 6 13 6" fill="none" stroke="#286887" stroke-width="1.7" stroke-linejoin="round"/>
+  <circle cx="671" cy="605" r="4" fill="white" stroke="#286887" stroke-width="1.7"/>
+  <circle cx="402" cy="605" r="4.8" fill="#286887" stroke="white" stroke-width="1.4"/>
+  <text x="707" y="610" font-size="16" style="fill:#286887" text-anchor="start" class="key">date_key</text>
+  </g>
+  <g id="dim_data_batch--fact_anomaly_event"><title>dim_data_batch.batch_key to fact_anomaly_event.batch_key</title>
+  <path d="M439 625 H690" fill="none" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M439 625 H691 M691 619 l-13 6 13 6" fill="none" stroke="#655596" stroke-width="1.7" stroke-linejoin="round"/>
+  <circle cx="671" cy="625" r="4" fill="white" stroke="#655596" stroke-width="1.7"/>
+  <circle cx="439" cy="625" r="4.8" fill="#655596" stroke="white" stroke-width="1.4"/>
+  <text x="707" y="630" font-size="16" style="fill:#655596" text-anchor="start" class="key">batch_key</text>
+  </g>
+  <g id="dim_time_of_day--fact_anomaly_event"><title>dim_time_of_day.time_key to fact_anomaly_event.time_key</title>
+  <path d="M476 645 H690" fill="none" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M476 645 H691 M691 639 l-13 6 13 6" fill="none" stroke="#9F4826" stroke-width="1.7" stroke-linejoin="round"/>
+  <circle cx="671" cy="645" r="4" fill="white" stroke="#9F4826" stroke-width="1.7"/>
+  <circle cx="476" cy="645" r="4.8" fill="#9F4826" stroke="white" stroke-width="1.4"/>
+  <text x="707" y="650" font-size="16" style="fill:#9F4826" text-anchor="start" class="key">time_key</text>
+  </g>
+  <g id="dim_market--fact_anomaly_event"><title>dim_market.market_key to fact_anomaly_event.market_key</title>
+  <path d="M513 665 H690" fill="none" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M513 665 H691 M691 659 l-13 6 13 6" fill="none" stroke="#206459" stroke-width="1.7" stroke-linejoin="round"/>
+  <circle cx="671" cy="665" r="4" fill="white" stroke="#206459" stroke-width="1.7"/>
+  <circle cx="513" cy="665" r="4.8" fill="#206459" stroke="white" stroke-width="1.4"/>
+  <text x="707" y="670" font-size="16" style="fill:#206459" text-anchor="start" class="key">market_key</text>
+  </g>
+  </g>
+  <g id="fact_bar_1m">
+  <rect x="691" y="700" width="373" height="189" rx="7" fill="#ffffff" stroke="#c4d4da" stroke-width="1.3"/>
+  <rect x="692" y="701" width="371" height="51" rx="6" fill="#e9f1f6" stroke="none" stroke-width="1"/>
+  <text x="705" y="722" font-size="19" style="fill:#123449" text-anchor="start" font-weight="bold">fact_bar_1m</text>
+  <text x="705" y="743" font-size="14" style="fill:#465e6b" text-anchor="start">One pair in one UTC minute</text>
+  <g id="dim_symbol--fact_bar_1m"><title>dim_symbol.symbol_key to fact_bar_1m.symbol_key</title>
+  <path d="M365 768 H690" fill="none" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M365 768 H691 M691 762 l-13 6 13 6" fill="none" stroke="#10665F" stroke-width="1.7" stroke-linejoin="round"/>
+  <circle cx="671" cy="768" r="4" fill="white" stroke="#10665F" stroke-width="1.7"/>
+  <circle cx="365" cy="768" r="4.8" fill="#10665F" stroke="white" stroke-width="1.4"/>
+  <text x="707" y="773" font-size="16" style="fill:#10665F" text-anchor="start" class="key">symbol_key</text>
+  </g>
+  <g id="dim_date--fact_bar_1m"><title>dim_date.date_key to fact_bar_1m.date_key</title>
+  <path d="M402 788 H690" fill="none" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M402 788 H691 M691 782 l-13 6 13 6" fill="none" stroke="#286887" stroke-width="1.7" stroke-linejoin="round"/>
+  <circle cx="671" cy="788" r="4" fill="white" stroke="#286887" stroke-width="1.7"/>
+  <circle cx="402" cy="788" r="4.8" fill="#286887" stroke="white" stroke-width="1.4"/>
+  <text x="707" y="793" font-size="16" style="fill:#286887" text-anchor="start" class="key">date_key</text>
+  </g>
+  <g id="dim_data_batch--fact_bar_1m"><title>dim_data_batch.batch_key to fact_bar_1m.batch_key</title>
+  <path d="M439 808 H690" fill="none" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M439 808 H691 M691 802 l-13 6 13 6" fill="none" stroke="#655596" stroke-width="1.7" stroke-linejoin="round"/>
+  <circle cx="671" cy="808" r="4" fill="white" stroke="#655596" stroke-width="1.7"/>
+  <circle cx="439" cy="808" r="4.8" fill="#655596" stroke="white" stroke-width="1.4"/>
+  <text x="707" y="813" font-size="16" style="fill:#655596" text-anchor="start" class="key">batch_key</text>
+  </g>
+  <g id="dim_time_of_day--fact_bar_1m"><title>dim_time_of_day.time_key to fact_bar_1m.time_key</title>
+  <path d="M476 828 H690" fill="none" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M476 828 H691 M691 822 l-13 6 13 6" fill="none" stroke="#9F4826" stroke-width="1.7" stroke-linejoin="round"/>
+  <circle cx="671" cy="828" r="4" fill="white" stroke="#9F4826" stroke-width="1.7"/>
+  <circle cx="476" cy="828" r="4.8" fill="#9F4826" stroke="white" stroke-width="1.4"/>
+  <text x="707" y="833" font-size="16" style="fill:#9F4826" text-anchor="start" class="key">time_key</text>
+  </g>
+  <g id="dim_market--fact_bar_1m"><title>dim_market.market_key to fact_bar_1m.market_key</title>
+  <path d="M513 848 H690" fill="none" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M513 848 H691 M691 842 l-13 6 13 6" fill="none" stroke="#206459" stroke-width="1.7" stroke-linejoin="round"/>
+  <circle cx="671" cy="848" r="4" fill="white" stroke="#206459" stroke-width="1.7"/>
+  <circle cx="513" cy="848" r="4.8" fill="#206459" stroke="white" stroke-width="1.4"/>
+  <text x="707" y="853" font-size="16" style="fill:#206459" text-anchor="start" class="key">market_key</text>
+  </g>
+  <g id="dim_liquidity_regime--fact_bar_1m"><title>dim_liquidity_regime.regime_key to fact_bar_1m.regime_key</title>
+  <path d="M550 868 H690" fill="none" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M550 868 H691 M691 862 l-13 6 13 6" fill="none" stroke="#37619C" stroke-width="1.7" stroke-linejoin="round"/>
+  <circle cx="671" cy="868" r="4" fill="white" stroke="#37619C" stroke-width="1.7"/>
+  <circle cx="550" cy="868" r="4.8" fill="#37619C" stroke="white" stroke-width="1.4"/>
+  <text x="707" y="873" font-size="16" style="fill:#37619C" text-anchor="start" class="key">regime_key</text>
+  </g>
+  </g>
+  <g id="fact_feature_1m">
+  <rect x="691" y="903" width="373" height="209" rx="7" fill="#ffffff" stroke="#c4d4da" stroke-width="1.3"/>
+  <rect x="692" y="904" width="371" height="51" rx="6" fill="#e9f1f6" stroke="none" stroke-width="1"/>
+  <text x="705" y="925" font-size="19" style="fill:#123449" text-anchor="start" font-weight="bold">fact_feature_1m</text>
+  <text x="705" y="946" font-size="14" style="fill:#465e6b" text-anchor="start">One pair, minute and feature version</text>
+  <g id="dim_symbol--fact_feature_1m"><title>dim_symbol.symbol_key to fact_feature_1m.symbol_key</title>
+  <path d="M365 971 H690" fill="none" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M365 971 H691 M691 965 l-13 6 13 6" fill="none" stroke="#10665F" stroke-width="1.7" stroke-linejoin="round"/>
+  <circle cx="671" cy="971" r="4" fill="white" stroke="#10665F" stroke-width="1.7"/>
+  <circle cx="365" cy="971" r="4.8" fill="#10665F" stroke="white" stroke-width="1.4"/>
+  <text x="707" y="976" font-size="16" style="fill:#10665F" text-anchor="start" class="key">symbol_key</text>
+  </g>
+  <g id="dim_date--fact_feature_1m"><title>dim_date.date_key to fact_feature_1m.date_key</title>
+  <path d="M402 991 H690" fill="none" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M402 991 H691 M691 985 l-13 6 13 6" fill="none" stroke="#286887" stroke-width="1.7" stroke-linejoin="round"/>
+  <circle cx="671" cy="991" r="4" fill="white" stroke="#286887" stroke-width="1.7"/>
+  <circle cx="402" cy="991" r="4.8" fill="#286887" stroke="white" stroke-width="1.4"/>
+  <text x="707" y="996" font-size="16" style="fill:#286887" text-anchor="start" class="key">date_key</text>
+  </g>
+  <g id="dim_data_batch--fact_feature_1m"><title>dim_data_batch.batch_key to fact_feature_1m.batch_key</title>
+  <path d="M439 1011 H690" fill="none" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M439 1011 H691 M691 1005 l-13 6 13 6" fill="none" stroke="#655596" stroke-width="1.7" stroke-linejoin="round"/>
+  <circle cx="671" cy="1011" r="4" fill="white" stroke="#655596" stroke-width="1.7"/>
+  <circle cx="439" cy="1011" r="4.8" fill="#655596" stroke="white" stroke-width="1.4"/>
+  <text x="707" y="1016" font-size="16" style="fill:#655596" text-anchor="start" class="key">batch_key</text>
+  </g>
+  <g id="dim_time_of_day--fact_feature_1m"><title>dim_time_of_day.time_key to fact_feature_1m.time_key</title>
+  <path d="M476 1031 H690" fill="none" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M476 1031 H691 M691 1025 l-13 6 13 6" fill="none" stroke="#9F4826" stroke-width="1.7" stroke-linejoin="round"/>
+  <circle cx="671" cy="1031" r="4" fill="white" stroke="#9F4826" stroke-width="1.7"/>
+  <circle cx="476" cy="1031" r="4.8" fill="#9F4826" stroke="white" stroke-width="1.4"/>
+  <text x="707" y="1036" font-size="16" style="fill:#9F4826" text-anchor="start" class="key">time_key</text>
+  </g>
+  <g id="dim_market--fact_feature_1m"><title>dim_market.market_key to fact_feature_1m.market_key</title>
+  <path d="M513 1051 H690" fill="none" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M513 1051 H691 M691 1045 l-13 6 13 6" fill="none" stroke="#206459" stroke-width="1.7" stroke-linejoin="round"/>
+  <circle cx="671" cy="1051" r="4" fill="white" stroke="#206459" stroke-width="1.7"/>
+  <circle cx="513" cy="1051" r="4.8" fill="#206459" stroke="white" stroke-width="1.4"/>
+  <text x="707" y="1056" font-size="16" style="fill:#206459" text-anchor="start" class="key">market_key</text>
+  </g>
+  <g id="dim_liquidity_regime--fact_feature_1m"><title>dim_liquidity_regime.regime_key to fact_feature_1m.regime_key</title>
+  <path d="M550 1071 H690" fill="none" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M550 1071 H691 M691 1065 l-13 6 13 6" fill="none" stroke="#37619C" stroke-width="1.7" stroke-linejoin="round"/>
+  <circle cx="671" cy="1071" r="4" fill="white" stroke="#37619C" stroke-width="1.7"/>
+  <circle cx="550" cy="1071" r="4.8" fill="#37619C" stroke="white" stroke-width="1.4"/>
+  <text x="707" y="1076" font-size="16" style="fill:#37619C" text-anchor="start" class="key">regime_key</text>
+  </g>
+  <g id="dim_feature_set--fact_feature_1m"><title>dim_feature_set.feature_set_key to fact_feature_1m.feature_set_key</title>
+  <path d="M587 1091 H690" fill="none" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M587 1091 H691 M691 1085 l-13 6 13 6" fill="none" stroke="#804567" stroke-width="1.7" stroke-linejoin="round"/>
+  <circle cx="671" cy="1091" r="4" fill="white" stroke="#804567" stroke-width="1.7"/>
+  <circle cx="587" cy="1091" r="4.8" fill="#804567" stroke="white" stroke-width="1.4"/>
+  <text x="707" y="1096" font-size="16" style="fill:#804567" text-anchor="start" class="key">feature_set_key</text>
+  </g>
+  </g>
+  <g id="fact_prediction">
+  <rect x="691" y="1126" width="373" height="229" rx="7" fill="#ffffff" stroke="#c4d4da" stroke-width="1.3"/>
+  <rect x="692" y="1127" width="371" height="51" rx="6" fill="#e9f1f6" stroke="none" stroke-width="1"/>
+  <text x="705" y="1148" font-size="19" style="fill:#123449" text-anchor="start" font-weight="bold">fact_prediction</text>
+  <text x="705" y="1169" font-size="14" style="fill:#465e6b" text-anchor="start">One model score for a pair, time and feature set</text>
+  <g id="dim_symbol--fact_prediction"><title>dim_symbol.symbol_key to fact_prediction.symbol_key</title>
+  <path d="M365 1194 H690" fill="none" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M365 1194 H691 M691 1188 l-13 6 13 6" fill="none" stroke="#10665F" stroke-width="1.7" stroke-linejoin="round"/>
+  <circle cx="671" cy="1194" r="4" fill="white" stroke="#10665F" stroke-width="1.7"/>
+  <circle cx="365" cy="1194" r="4.8" fill="#10665F" stroke="white" stroke-width="1.4"/>
+  <text x="707" y="1199" font-size="16" style="fill:#10665F" text-anchor="start" class="key">symbol_key</text>
+  </g>
+  <g id="dim_date--fact_prediction"><title>dim_date.date_key to fact_prediction.date_key</title>
+  <path d="M402 1214 H690" fill="none" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M402 1214 H691 M691 1208 l-13 6 13 6" fill="none" stroke="#286887" stroke-width="1.7" stroke-linejoin="round"/>
+  <circle cx="671" cy="1214" r="4" fill="white" stroke="#286887" stroke-width="1.7"/>
+  <circle cx="402" cy="1214" r="4.8" fill="#286887" stroke="white" stroke-width="1.4"/>
+  <text x="707" y="1219" font-size="16" style="fill:#286887" text-anchor="start" class="key">date_key</text>
+  </g>
+  <g id="dim_data_batch--fact_prediction"><title>dim_data_batch.batch_key to fact_prediction.batch_key</title>
+  <path d="M439 1234 H690" fill="none" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M439 1234 H691 M691 1228 l-13 6 13 6" fill="none" stroke="#655596" stroke-width="1.7" stroke-linejoin="round"/>
+  <circle cx="671" cy="1234" r="4" fill="white" stroke="#655596" stroke-width="1.7"/>
+  <circle cx="439" cy="1234" r="4.8" fill="#655596" stroke="white" stroke-width="1.4"/>
+  <text x="707" y="1239" font-size="16" style="fill:#655596" text-anchor="start" class="key">batch_key</text>
+  </g>
+  <g id="dim_time_of_day--fact_prediction"><title>dim_time_of_day.time_key to fact_prediction.time_key</title>
+  <path d="M476 1254 H690" fill="none" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M476 1254 H691 M691 1248 l-13 6 13 6" fill="none" stroke="#9F4826" stroke-width="1.7" stroke-linejoin="round"/>
+  <circle cx="671" cy="1254" r="4" fill="white" stroke="#9F4826" stroke-width="1.7"/>
+  <circle cx="476" cy="1254" r="4.8" fill="#9F4826" stroke="white" stroke-width="1.4"/>
+  <text x="707" y="1259" font-size="16" style="fill:#9F4826" text-anchor="start" class="key">time_key</text>
+  </g>
+  <g id="dim_market--fact_prediction"><title>dim_market.market_key to fact_prediction.market_key</title>
+  <path d="M513 1274 H690" fill="none" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M513 1274 H691 M691 1268 l-13 6 13 6" fill="none" stroke="#206459" stroke-width="1.7" stroke-linejoin="round"/>
+  <circle cx="671" cy="1274" r="4" fill="white" stroke="#206459" stroke-width="1.7"/>
+  <circle cx="513" cy="1274" r="4.8" fill="#206459" stroke="white" stroke-width="1.4"/>
+  <text x="707" y="1279" font-size="16" style="fill:#206459" text-anchor="start" class="key">market_key</text>
+  </g>
+  <g id="dim_liquidity_regime--fact_prediction"><title>dim_liquidity_regime.regime_key to fact_prediction.regime_key</title>
+  <path d="M550 1294 H690" fill="none" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M550 1294 H691 M691 1288 l-13 6 13 6" fill="none" stroke="#37619C" stroke-width="1.7" stroke-linejoin="round"/>
+  <circle cx="671" cy="1294" r="4" fill="white" stroke="#37619C" stroke-width="1.7"/>
+  <circle cx="550" cy="1294" r="4.8" fill="#37619C" stroke="white" stroke-width="1.4"/>
+  <text x="707" y="1299" font-size="16" style="fill:#37619C" text-anchor="start" class="key">regime_key</text>
+  </g>
+  <g id="dim_feature_set--fact_prediction"><title>dim_feature_set.feature_set_key to fact_prediction.feature_set_key</title>
+  <path d="M587 1314 H690" fill="none" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M587 1314 H691 M691 1308 l-13 6 13 6" fill="none" stroke="#804567" stroke-width="1.7" stroke-linejoin="round"/>
+  <circle cx="671" cy="1314" r="4" fill="white" stroke="#804567" stroke-width="1.7"/>
+  <circle cx="587" cy="1314" r="4.8" fill="#804567" stroke="white" stroke-width="1.4"/>
+  <text x="707" y="1319" font-size="16" style="fill:#804567" text-anchor="start" class="key">feature_set_key</text>
+  </g>
+  <g id="dim_model--fact_prediction"><title>dim_model.model_key to fact_prediction.model_key</title>
+  <path d="M624 1334 H690" fill="none" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M624 1334 H691 M691 1328 l-13 6 13 6" fill="none" stroke="#9A5916" stroke-width="1.7" stroke-linejoin="round"/>
+  <circle cx="671" cy="1334" r="4" fill="white" stroke="#9A5916" stroke-width="1.7"/>
+  <circle cx="624" cy="1334" r="4.8" fill="#9A5916" stroke="white" stroke-width="1.4"/>
+  <text x="707" y="1339" font-size="16" style="fill:#9A5916" text-anchor="start" class="key">model_key</text>
+  </g>
+  </g>
+  <g id="fact_model_fold">
+  <rect x="691" y="1369" width="373" height="169" rx="7" fill="#ffffff" stroke="#c4d4da" stroke-width="1.3"/>
+  <rect x="692" y="1370" width="371" height="51" rx="6" fill="#e9f1f6" stroke="none" stroke-width="1"/>
+  <text x="705" y="1391" font-size="19" style="fill:#123449" text-anchor="start" font-weight="bold">fact_model_fold</text>
+  <text x="705" y="1412" font-size="14" style="fill:#465e6b" text-anchor="start">One validation fold for a pair and model configuration</text>
+  <g id="dim_symbol--fact_model_fold"><title>dim_symbol.symbol_key to fact_model_fold.symbol_key</title>
+  <path d="M365 1437 H690" fill="none" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M365 1437 H691 M691 1431 l-13 6 13 6" fill="none" stroke="#10665F" stroke-width="1.7" stroke-linejoin="round"/>
+  <circle cx="671" cy="1437" r="4" fill="white" stroke="#10665F" stroke-width="1.7"/>
+  <circle cx="365" cy="1437" r="4.8" fill="#10665F" stroke="white" stroke-width="1.4"/>
+  <text x="707" y="1442" font-size="16" style="fill:#10665F" text-anchor="start" class="key">symbol_key</text>
+  </g>
+  <g id="dim_date--fact_model_fold"><title>dim_date.date_key to fact_model_fold.date_key</title>
+  <path d="M402 1457 H690" fill="none" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M402 1457 H691 M691 1451 l-13 6 13 6" fill="none" stroke="#286887" stroke-width="1.7" stroke-linejoin="round"/>
+  <circle cx="671" cy="1457" r="4" fill="white" stroke="#286887" stroke-width="1.7"/>
+  <circle cx="402" cy="1457" r="4.8" fill="#286887" stroke="white" stroke-width="1.4"/>
+  <text x="707" y="1462" font-size="16" style="fill:#286887" text-anchor="start" class="key">date_key</text>
+  </g>
+  <g id="dim_data_batch--fact_model_fold"><title>dim_data_batch.batch_key to fact_model_fold.batch_key</title>
+  <path d="M439 1477 H690" fill="none" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M439 1477 H691 M691 1471 l-13 6 13 6" fill="none" stroke="#655596" stroke-width="1.7" stroke-linejoin="round"/>
+  <circle cx="671" cy="1477" r="4" fill="white" stroke="#655596" stroke-width="1.7"/>
+  <circle cx="439" cy="1477" r="4.8" fill="#655596" stroke="white" stroke-width="1.4"/>
+  <text x="707" y="1482" font-size="16" style="fill:#655596" text-anchor="start" class="key">batch_key</text>
+  </g>
+  <g id="dim_feature_set--fact_model_fold"><title>dim_feature_set.feature_set_key to fact_model_fold.feature_set_key</title>
+  <path d="M587 1497 H690" fill="none" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M587 1497 H691 M691 1491 l-13 6 13 6" fill="none" stroke="#804567" stroke-width="1.7" stroke-linejoin="round"/>
+  <circle cx="671" cy="1497" r="4" fill="white" stroke="#804567" stroke-width="1.7"/>
+  <circle cx="587" cy="1497" r="4.8" fill="#804567" stroke="white" stroke-width="1.4"/>
+  <text x="707" y="1502" font-size="16" style="fill:#804567" text-anchor="start" class="key">feature_set_key</text>
+  </g>
+  <g id="dim_model--fact_model_fold"><title>dim_model.model_key to fact_model_fold.model_key</title>
+  <path d="M624 1517 H690" fill="none" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M624 1517 H691 M691 1511 l-13 6 13 6" fill="none" stroke="#9A5916" stroke-width="1.7" stroke-linejoin="round"/>
+  <circle cx="671" cy="1517" r="4" fill="white" stroke="#9A5916" stroke-width="1.7"/>
+  <circle cx="624" cy="1517" r="4.8" fill="#9A5916" stroke="white" stroke-width="1.4"/>
+  <text x="707" y="1522" font-size="16" style="fill:#9A5916" text-anchor="start" class="key">model_key</text>
+  </g>
+  </g>
+  <path d="M36 1561H1064" fill="none" stroke="#cadae0" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="36" y="1594" font-size="17" style="fill:#465e6b" text-anchor="start">PK = primary key. Each dimension row can describe zero or more fact rows. Tests check for missing dimension rows.</text>
+  </svg>
