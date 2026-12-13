@@ -1,0 +1,5 @@
+symbol,time_utc,status,trade_file,candle_file,outlier_trades,residual_qty
+ETHUSDT,2025-02-03 02:07:00,price difference,ETHUSDT-aggTrades-2025-02.zip,ETHUSDT-1m-2025-02.zip,2006,-0.0
+ETHUSDT,2025-02-03 02:08:00,price difference,ETHUSDT-aggTrades-2025-02.zip,ETHUSDT-1m-2025-02.zip,659,0.0
+XRPUSDT,2025-02-03 02:07:00,price difference,XRPUSDT-aggTrades-2025-02.zip,XRPUSDT-1m-2025-02.zip,107,0.0
+XRPUSDT,2025-02-03 02:08:00,price difference,XRPUSDT-aggTrades-2025-02.zip,XRPUSDT-1m-2025-02.zip,2799,0.0

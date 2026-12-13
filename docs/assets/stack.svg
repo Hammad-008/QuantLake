@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="688" height="30" viewBox="0 0 688 30" role="img" aria-label="Python, SQL, DuckDB, Parquet, LightGBM, PyTorch, Streamlit">
+  <style>text { font: 600 14px 'Segoe UI', Arial, sans-serif; text-anchor: middle; fill:#f1faf7 }</style>
+  <g transform="translate(0 0)"><rect width="88" height="30" rx="6" fill="#153638"/><text x="44" y="20">Python</text></g>
+  <g transform="translate(95 0)"><rect width="65" height="30" rx="6" fill="#153638"/><text x="32.5" y="20">SQL</text></g>
+  <g transform="translate(167 0)"><rect width="94" height="30" rx="6" fill="#153638"/><text x="47" y="20">DuckDB</text></g>
+  <g transform="translate(268 0)"><rect width="94" height="30" rx="6" fill="#153638"/><text x="47" y="20">Parquet</text></g>
+  <g transform="translate(369 0)"><rect width="110" height="30" rx="6" fill="#185767"/><text x="55" y="20">LightGBM</text></g>
+  <g transform="translate(486 0)"><rect width="96" height="30" rx="6" fill="#185767"/><text x="48" y="20">PyTorch</text></g>
+  <g transform="translate(589 0)"><rect width="99" height="30" rx="6" fill="#076953"/><text x="49.5" y="20">Streamlit</text></g>
+</svg>

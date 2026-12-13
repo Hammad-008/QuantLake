@@ -1,0 +1,4 @@
+source,batches,input_rows,accepted,rejected,verified
+aggTrades,30,723964031,723958460,5571,30
+fundingRate,30,2715,2715,0,30
+klines,30,1303200,1303200,0,30

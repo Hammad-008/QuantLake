@@ -1,0 +1,43 @@
+# Full archives, warehouses, training runs and notebook handoffs
+/data/
+/data-binance/
+/runs/
+/notebooks/quantlake_colab_code.zip
+/QuantLake*.zip
+*.parquet
+*.pt
+*.pth
+*.joblib
+*.duckdb
+*.duckdb.wal
+*.duckdb.tmp/
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+
+# Credentials, local overrides and private working copies
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+/.local/
+.venv/
+venv/
+.ipynb_checkpoints/
+.idea/
+.vscode/
+~$*
+Thumbs.db
+.DS_Store
+
+# Python and test reports
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+/htmlcov/
+/coverage.xml
+/coverage.json

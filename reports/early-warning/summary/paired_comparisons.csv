@@ -1,0 +1,7 @@
+model,reference,paired_coin_hours,weeks,mean_weekly_brier_difference,lower_95,upper_95
+lightgbm-own-rules,lightgbm-own,4435,7,-7.588591426993573e-05,,
+lightgbm-all-rules,lightgbm-all,4435,7,0.00011884973367357693,,
+tcn-own_btc-rules,tcn-own-rules,4435,7,-8.204645312558978e-05,,
+tcn-all-rules,tcn-own_btc-rules,4435,7,-0.0010775256053425705,,
+tcn-all-rules,lightgbm-all-rules,4435,7,-0.0010362592061965218,,
+gnn-all-rules,tcn-all-rules,4435,7,0.0006583565926299122,,

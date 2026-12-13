@@ -1,0 +1,67 @@
+{
+  "snapshot_sha256": "ac2e2d8245e1359a716ea69210f79795a92b4a60668972a7251a72a51a41bcf8",
+  "source_sha256": {
+    "__init__.py": "a16dd0420d110f69f92b8f43a8656695bf3182f568f37a0891ab8e942090b21f",
+    "__main__.py": "dec3a2d1622e7db777e91bc7dfdc82352a6284d06bdd9eb91dc8e3a570dc6722",
+    "classical.py": "2a2355b1aa03dd046b41d8f6cc058e41c0565e7d0e3af210a582e35630af1e80",
+    "neural.py": "876c881aad2c4133b53bbb1cd615bb5470c13242b13036e3ed9f1b8f19dffe8d",
+    "panel.py": "245d238baf88b468cc62c9446bd0726d0f280e983049cff2e6ccd21b2e6a0d86",
+    "patterns.py": "d500267afb1a0fd24530e315ab083a949326deaae750e8ea9797d6155f37b5e5",
+    "scoring.py": "12ebe34c711478822c02a826862d02daf07d5041b2c6815f566ff3fa3b63223e",
+    "study.py": "4c6d6bac0460ba0bd97bc43b178dd630a3b2fbf5a51f4b28ea5f86cc1eb67996",
+    "early_warning_panel.sql": "6ff4ce11ba841a19a2b0d2f0a91d4022411cea774f777895eeb8daa4258b15bf"
+  },
+  "symbols": [
+    "BTCUSDT",
+    "ETHUSDT",
+    "SOLUSDT",
+    "BNBUSDT",
+    "XRPUSDT"
+  ],
+  "context": [
+    "log_rv",
+    "log_rv4",
+    "log_rv24",
+    "log_turnover",
+    "log_trades",
+    "signed_pressure",
+    "hour_return",
+    "previous_log_rv",
+    "previous_log_turnover",
+    "previous_signed_pressure",
+    "previous_hour_return"
+  ],
+  "folds": 1,
+  "seeds": [
+    42
+  ],
+  "epochs": 30,
+  "test_start": null,
+  "device": "cuda",
+  "versions": {
+    "duckdb": "2.0.1",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scipy": "1.16.3",
+    "lightgbm": "4.6.0",
+    "scikit-learn": "1.6.1",
+    "torch": "2.14.1+cu130",
+    "pyarrow": "23.0.1",
+    "joblib": "1.6.0"
+  },
+  "python": "3.13.18",
+  "accelerator": "Tesla T4",
+  "cuda_version": "13.0",
+  "coverage": {
+    "source_build": 5,
+    "calendar_hours": 4344,
+    "eligible_before_alignment": {
+      "BTCUSDT": 4318,
+      "ETHUSDT": 4318,
+      "SOLUSDT": 4318,
+      "BNBUSDT": 4318,
+      "XRPUSDT": 4318
+    },
+    "paired_hours": 4318
+  }
+}

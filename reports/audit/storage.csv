@@ -1,0 +1,3 @@
+engine,bytes
+duckdb_parquet,16163413347
+sqlite_rowstore,48468254720

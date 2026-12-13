@@ -1,0 +1,234 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuantLake | Warehouse findings</title><style>
+body{margin:0;background:#f3f6f3;color:#17382e;font:16px/1.55 system-ui,sans-serif}main{margin:auto;max-width:64rem;padding:2rem}
+h1{font-size:2.5rem;line-height:1.1;margin:.4em 0}section{padding:1.3rem 0;border-top:1px solid #a6c1b6;overflow-x:auto}
+h2{font-size:1.28rem;margin:0}table{border-collapse:collapse;font-size:.88rem;width:100%;background:white}
+td,th{padding:.45rem;text-align:left;border-bottom:1px solid #dce5df}th{background:#deeee5}
+footer{font-size:.8rem;overflow-wrap:anywhere}@media print{main{padding:0}section{break-inside:avoid}body{background:white}}</style><main>
+<h1>QuantLake warehouse findings</h1><p>5 trading pairs · 1,303,200 source minutes · 21,720 hourly facts</p><section><h2>When should analysts watch trading activity?</h2><p>The 08:00–16:00 UTC window selected on early history ranked first on the final period for 5 of 5 pairs. Shares compare traded value across three equal windows within each complete day. This is a market-monitoring finding.</p><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>symbol</th>
+      <th>Window</th>
+      <th>Share</th>
+      <th>test_rank</th>
+      <th>test_days</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>BNBUSDT</td>
+      <td>08–16 UTC</td>
+      <td>40.1%</td>
+      <td>1</td>
+      <td>37</td>
+    </tr>
+    <tr>
+      <td>BTCUSDT</td>
+      <td>08–16 UTC</td>
+      <td>39.3%</td>
+      <td>1</td>
+      <td>37</td>
+    </tr>
+    <tr>
+      <td>ETHUSDT</td>
+      <td>08–16 UTC</td>
+      <td>36.1%</td>
+      <td>1</td>
+      <td>37</td>
+    </tr>
+    <tr>
+      <td>SOLUSDT</td>
+      <td>08–16 UTC</td>
+      <td>35.8%</td>
+      <td>1</td>
+      <td>37</td>
+    </tr>
+    <tr>
+      <td>XRPUSDT</td>
+      <td>08–16 UTC</td>
+      <td>35.3%</td>
+      <td>1</td>
+      <td>37</td>
+    </tr>
+  </tbody>
+</table></section><section><h2>Can trading patterns flag a higher-risk hour?</h2><p>For ETHUSDT, the rule ‘High volatility + Low hourly return’ occurred 31 times in the test period. The next hour exceeded the training risk threshold 13 times, versus 76 out of 887 hours overall. This is a candidate for historical risk review. The rule was chosen on training data. Small counts limit how confidently it can be reused.</p><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>symbol</th>
+      <th>rule</th>
+      <th>matches</th>
+      <th>hits</th>
+      <th>Risk</th>
+      <th>Usual</th>
+      <th>Lift</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>BNBUSDT</td>
+      <td>High volatility + Low hourly return</td>
+      <td>8.0</td>
+      <td>4.0</td>
+      <td>50.0%</td>
+      <td>2.0%</td>
+      <td>24.64</td>
+    </tr>
+    <tr>
+      <td>BTCUSDT</td>
+      <td>High turnover + High volatility</td>
+      <td>23.0</td>
+      <td>6.0</td>
+      <td>26.1%</td>
+      <td>3.4%</td>
+      <td>7.71</td>
+    </tr>
+    <tr>
+      <td>ETHUSDT</td>
+      <td>High volatility + Low hourly return</td>
+      <td>31.0</td>
+      <td>13.0</td>
+      <td>41.9%</td>
+      <td>8.6%</td>
+      <td>4.89</td>
+    </tr>
+    <tr>
+      <td>SOLUSDT</td>
+      <td>High volatility + Low hourly return</td>
+      <td>13.0</td>
+      <td>7.0</td>
+      <td>53.8%</td>
+      <td>4.3%</td>
+      <td>12.57</td>
+    </tr>
+    <tr>
+      <td>XRPUSDT</td>
+      <td>High volatility + Low hourly return</td>
+      <td>7.0</td>
+      <td>4.0</td>
+      <td>57.1%</td>
+      <td>2.0%</td>
+      <td>28.16</td>
+    </tr>
+  </tbody>
+</table></section><section><h2>Does the deep model improve volatility forecasts?</h2><p>TCN price + activity had the lowest average variance loss on 4,435 later coin-hour forecasts. Last hour had the lowest average absolute error in volatility. Smaller scores are better in both columns. Risk loss (QLIKE) gives a larger penalty to underestimating a large variance. Each model uses the same target hours. These are measured differences on one period.</p><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>model</th>
+      <th>test forecasts</th>
+      <th>mean QLIKE</th>
+      <th>MAE (basis points)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>TCN price + activity</td>
+      <td>4435.0</td>
+      <td>0.2438</td>
+      <td>14.3239</td>
+    </tr>
+    <tr>
+      <td>HAR-style regression</td>
+      <td>4435.0</td>
+      <td>0.2448</td>
+      <td>14.9480</td>
+    </tr>
+    <tr>
+      <td>TCN price</td>
+      <td>4435.0</td>
+      <td>0.2449</td>
+      <td>14.7756</td>
+    </tr>
+    <tr>
+      <td>LightGBM</td>
+      <td>4435.0</td>
+      <td>0.2508</td>
+      <td>14.5035</td>
+    </tr>
+    <tr>
+      <td>Last hour</td>
+      <td>4435.0</td>
+      <td>0.3044</td>
+      <td>13.5123</td>
+    </tr>
+  </tbody>
+</table></section><section><h2>Did cleaning change the measured risk?</h2><p>Restoring positive trades flagged only by the price-outlier rule reproduced the exchange high, low and volume within tolerance in 4 of 4 affected minutes. The hourly estimate below uses the high–low price range in each minute. The adaptive policy relaxes the filter following unusually wide recent prices. It was designed after inspecting the discrepancies and needs testing on new events.</p><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>symbol</th>
+      <th>hr</th>
+      <th>restored_rows</th>
+      <th>clean_vol_bps</th>
+      <th>restored_vol_bps</th>
+      <th>adaptive_vol_bps</th>
+      <th>Change</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>ETHUSDT</td>
+      <td>2025-02-03 02:00:00</td>
+      <td>2665.0</td>
+      <td>1019.65</td>
+      <td>1095.40</td>
+      <td>1095.40</td>
+      <td>+7.4%</td>
+    </tr>
+    <tr>
+      <td>XRPUSDT</td>
+      <td>2025-02-03 02:00:00</td>
+      <td>2906.0</td>
+      <td>1102.78</td>
+      <td>1173.35</td>
+      <td>1173.35</td>
+      <td>+6.4%</td>
+    </tr>
+  </tbody>
+</table></section><section><h2>What happened to a basket on bad Bitcoin days?</h2><p>The evaluation period had 0 days below the Bitcoin stress cutoff learned on training data. Interpret the stress comparison only for periods that contain such days. The basket weights each observed pair equally at the start of each complete day and omits fees.</p><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>split</th>
+      <th>btc_stress</th>
+      <th>days_seen</th>
+      <th>BTC</th>
+      <th>Basket</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>test</td>
+      <td>False</td>
+      <td>37</td>
+      <td>-0.00%</td>
+      <td>-0.08%</td>
+    </tr>
+    <tr>
+      <td>train</td>
+      <td>False</td>
+      <td>97</td>
+      <td>+0.49%</td>
+      <td>+0.59%</td>
+    </tr>
+    <tr>
+      <td>train</td>
+      <td>True</td>
+      <td>11</td>
+      <td>-4.86%</td>
+      <td>-6.66%</td>
+    </tr>
+    <tr>
+      <td>validation</td>
+      <td>False</td>
+      <td>35</td>
+      <td>+0.83%</td>
+      <td>+0.88%</td>
+    </tr>
+    <tr>
+      <td>validation</td>
+      <td>True</td>
+      <td>1</td>
+      <td>-3.92%</td>
+      <td>-4.42%</td>
+    </tr>
+  </tbody>
+</table></section><section><h2>How to reproduce and challenge these findings</h2><p>Training ends before 19 Apr 2025. Final evaluation begins 25 May 2025. The dates are retrospective and earlier work used the same six months. An independent confirmation needs a new period or venue. In Warehouse Findings, open the monthly total, choose a day and hour, then inspect the raw archive name and checksum. Run run_pipeline.py insights-report to read the figures directly from DuckDB.</p></section><footer>Build 4 · DuckDB 2.0.1, NumPy 2.5.5, sklearn 1.9.1, LightGBM 4.7.0 · Study code SHA-256 5926084e44f0b41eb9a8013dfd0d91ce8934cb42f51946cf4c17306ae7332800</footer></main></html>

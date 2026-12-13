@@ -1,0 +1,13 @@
+duckdb>=1.0
+pandas
+numpy
+scipy
+pyarrow
+scikit-learn
+threadpoolctl
+lightgbm
+streamlit>=1.50
+plotly
+requests
+pytest
+psycopg[binary]   # optional: only for the PostgreSQL benchmark baseline

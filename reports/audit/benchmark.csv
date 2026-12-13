@@ -1,0 +1,9 @@
+engine,query,seconds,rows_returned
+duckdb_parquet,B1 totals per symbol,2.1330697999801487,5
+duckdb_parquet,B2 hourly VWAP per symbol,5.018461399944499,21723
+duckdb_parquet,"B3 one symbol, one day",1.3036173998843879,1
+duckdb_parquet,B4 busiest 10 minutes,3.9184095999225974,10
+sqlite_rowstore,B1 totals per symbol,729.2040403999854,5
+sqlite_rowstore,B2 hourly VWAP per symbol,1176.0315266000107,21723
+sqlite_rowstore,"B3 one symbol, one day",0.08577380003407598,1
+sqlite_rowstore,B4 busiest 10 minutes,374.33976270002313,10

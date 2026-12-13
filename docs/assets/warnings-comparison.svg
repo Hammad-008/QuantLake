@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="944" height="445" viewBox="0 0 944 445" role="img" aria-labelledby="title desc">
+  <title id="title">A lower probability error can still mean fewer correct warnings</title>
+  <desc id="desc">The TCN issued 28 correct warnings and 39 false alarms. Logistic regression gave 43 correct warnings and 61 false alarms. See the model table in docs/warnings.md.</desc>
+  <style>
+    text { font-family: 'Segoe UI', Arial, sans-serif }
+    .num { font-weight: 650; font-variant-numeric: tabular-nums; text-anchor:middle }
+    .muted { fill:#415f5c; font-size:15px }
+  </style>
+  <rect width="944" height="445" rx="15" fill="#f3f6f2"/>
+  <g fill="#122f30" font-size="18">
+    <text x="32" y="43" font-size="25" font-weight="700">Which warnings came true?</text>
+    <text x="32" y="70" class="muted">189 unusually volatile coin-hours  ·  25 May – 30 June 2025  ·  Five selected models</text>
+    <g font-size="16" font-weight="600">
+      <text x="32" y="114">Model</text>
+      <rect x="236" y="101" width="14" height="14" rx="3" fill="#087961"/><text x="258" y="114">Correct warnings</text>
+      <rect x="421" y="101" width="14" height="14" rx="3" fill="#f4be89"/><text x="443" y="114">False alarms</text>
+      <text x="714" y="114" class="num">Alerts</text><text x="849" y="114" class="num">Brier score ↓</text>
+    </g>
+    <path d="M32 126H912 M32 372H912" stroke="#bed3ce"/>
+    <g transform="translate(0 140)">
+      <text x="32" y="19" font-weight="700">TCN</text>
+      <rect x="236" y="0" width="112" height="26" rx="3" fill="#087961"/>
+      <rect x="350" width="156" height="26" rx="3" fill="#f4be89"/>
+      <text class="num" x="292" y="19" fill="#fff">28</text>
+      <text class="num" x="428" y="19">39</text>
+      <text x="714" y="19" class="num">67</text><text x="849" y="19" class="num">0.03454</text>
+    </g>
+    <g transform="translate(0 187)">
+      <text x="32" y="19" font-weight="500">GNN</text>
+      <rect x="236" y="0" width="116" height="26" rx="3" fill="#087961"/>
+      <rect x="354" width="172" height="26" rx="3" fill="#f4be89"/>
+      <text class="num" x="294" y="19" fill="#fff">29</text>
+      <text class="num" x="440" y="19">43</text>
+      <text x="714" y="19" class="num">72</text><text x="849" y="19" class="num">0.03514</text>
+    </g>
+    <g transform="translate(0 234)">
+      <text x="32" y="19" font-weight="500">TCN · single coin</text>
+      <rect x="236" y="0" width="120" height="26" rx="3" fill="#087961"/>
+      <rect x="358" width="192" height="26" rx="3" fill="#f4be89"/>
+      <text class="num" x="296" y="19" fill="#fff">30</text>
+      <text class="num" x="454" y="19">48</text>
+      <text x="714" y="19" class="num">78</text><text x="849" y="19" class="num">0.03523</text>
+    </g>
+    <g transform="translate(0 281)">
+      <text x="32" y="19" font-weight="500">Logistic regression¹</text>
+      <rect x="236" y="0" width="172" height="26" rx="3" fill="#087961"/>
+      <rect x="410" width="244" height="26" rx="3" fill="#f4be89"/>
+      <text class="num" x="322" y="19" fill="#fff">43</text>
+      <text class="num" x="532" y="19">61</text>
+      <text x="714" y="19" class="num">104</text><text x="849" y="19" class="num">0.03544</text>
+    </g>
+    <g transform="translate(0 328)">
+      <text x="32" y="19" font-weight="500">LightGBM</text>
+      <rect x="236" y="0" width="132" height="26" rx="3" fill="#087961"/>
+      <rect x="370" width="192" height="26" rx="3" fill="#f4be89"/>
+      <text class="num" x="302" y="19" fill="#fff">33</text>
+      <text class="num" x="466" y="19">48</text>
+      <text x="714" y="19" class="num">81</text><text x="849" y="19" class="num">0.03628</text>
+    </g>
+    <text class="muted" x="32" y="400">All models use five coins and mined rules unless marked.  ¹ Single coin, no mined rules.</text>
+    <text class="muted" x="32" y="424">Shorter bars mean fewer alerts. Lower Brier scores mean more accurate probabilities across all hours.</text>
+  </g>
+</svg>
